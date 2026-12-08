@@ -1,0 +1,25 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, dom, mbstring
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict --no-check-lock
+      - run: composer install --prefer-dist --no-interaction
+      - run: composer test

@@ -79,6 +79,6 @@ MIT (see the LICENSE file for details)
 
 [![Latest Version](https://img.shields.io/github/tag/RobinDev/Google.svg?style=flat&label=release)](https://github.com/RobinDev/Google/tags)
 [![Software License](https://img.shields.io/badge/license-MIT-brightgreen.svg?style=flat)](https://github.com/RobinDev/Google/LICENSE.md)
-[![Build Status](https://img.shields.io/travis/RobinDev/Google/master.svg?style=flat)](https://travis-ci.org/RobinDev/Google)
+[![Build Status](https://github.com/RobinDev/Google/actions/workflows/run-tests.yml/badge.svg?branch=master)](https://github.com/RobinDev/Google/actions/workflows/run-tests.yml)
 [![Quality Score](https://img.shields.io/scrutinizer/g/RobinDev/Google.svg?style=flat)](https://scrutinizer-ci.com/g/RobinDev/Google)
 [![Total Downloads](https://img.shields.io/packagist/dt/ropendev/google.svg?style=flat)](https://packagist.org/packages/ropendev/google)

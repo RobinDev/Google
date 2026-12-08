@@ -21,7 +21,7 @@ class SafeBrowsing
     public function IsOkForsafeBrowsing($url)
     {
         $url = 'https://transparencyreport.google.com/transparencyreport/api/v3/safebrowsing/status?site='.$url;
-        $curl = new CurlRequest($url);
+        $curl = $this->createRequest($url);
         $curl->setDestkopUserAgent();
         $curl->setReturnHeader();
         if (isset($this->proxy)) {
@@ -35,5 +35,10 @@ class SafeBrowsing
 
         //return strpos($output, 'Ce site n\'est actuellement pas') !== false ? true : false;
         return false !== strpos($headers[0], '200') ? true : false;
+    }
+
+    protected function createRequest(string $url): CurlRequest
+    {
+        return new CurlRequest($url);
     }
 }

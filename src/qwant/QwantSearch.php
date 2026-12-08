@@ -18,6 +18,8 @@ abstract class QwantSearch
 
     protected $offset = 0;
 
+    protected int $numberItemsJustExtracted = 0;
+
     /** @var int Current page * */
     protected $page = 1;
 

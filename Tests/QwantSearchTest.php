@@ -7,14 +7,19 @@ use rOpenDev\Qwant\QwantSearchViaCurl;
 
 final class QwantSearchTest extends TestCase
 {
-    public function testResultViaCurl(): void
+    public function testExtractResults(): void
     {
-        $Qwant = new QwantSearchViaCurl('piedweb.com');
-        $Qwant->setNbrPage(1) // Get Only first Page
-                 ->setCacheFolder(null)
-        ;
-        $results = $Qwant->extractResults();
+        $search = $this->getMockBuilder(QwantSearchViaCurl::class)
+            ->setConstructorArgs(['piedweb.com'])
+            ->onlyMethods(['requestGoogle'])
+            ->getMock();
+        $search->expects($this->once())
+            ->method('requestGoogle')
+            ->with($this->stringStartsWith('https://api.qwant.com/api/search/web?count=10&q=piedweb.com&'))
+            ->willReturn('{"data":{"result":{"items":[{"title":"<b>Pied Web</b>","url":"https://piedweb.com/"}]}}}');
 
-        $this->assertEquals('https://piedweb.com/', $results[0]['link']);
+        self::assertSame([
+            ['type' => 'organic', 'title' => 'Pied Web', 'link' => 'https://piedweb.com/'],
+        ], $search->extractResults());
     }
 }

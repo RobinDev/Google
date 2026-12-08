@@ -7,34 +7,30 @@ use rOpenDev\Google\SearchViaCurl;
 
 final class SearchTest extends TestCase
 {
-    public function testResultViaCurl(): void
+    /** @dataProvider resultPages */
+    public function testExtractResults(bool $mobile, string $response): void
     {
-        $Google = new SearchViaCurl('piedweb.com');
-        $Google
-                 ->setNbrPage(1) // Get Only first Page
-                 ->setTld('fr')
-                 ->setLanguage('fr')
-                 ->setSleep(1)
-                 ->setCacheFolder(null)
-        ;
-        $results = $Google->extractResults();
+        $search = $this->getMockBuilder(SearchViaCurl::class)
+            ->setConstructorArgs(['piedweb.com'])
+            ->onlyMethods(['requestGoogle'])
+            ->getMock();
+        $search->expects($this->once())
+            ->method('requestGoogle')
+            ->with('https://www.google.fr/search?q=piedweb.com')
+            ->willReturn($response);
+        $search->setTld('fr')->setLanguage('fr')->setMobile($mobile);
 
-        $this->assertEquals('https://piedweb.com/', $results[0]['link']);
+        self::assertSame([
+            ['type' => 'organic', 'title' => 'Pied & Web', 'link' => 'https://piedweb.com/'],
+        ], $search->extractResults());
     }
 
-    public function testResultViaCurlForMobile(): void
+    public function resultPages(): array
     {
-        $Google = new SearchViaCurl('piedweb.com');
-        $Google
-                 ->setNbrPage(1) // Get Only first Page
-                 ->setTld('fr')
-                 ->setLanguage('fr')
-                 ->setSleep(1)
-                 ->setMobile(true)
-                 ->setCacheFolder(null)
-        ;
-        $results = $Google->extractResults();
-
-        $this->assertEquals('https://piedweb.com/', $results[0]['link']);
+        return [
+            'desktop' => [false, '<div class="rc"><a href="https://piedweb.com/"><h3>Pied &amp; Web</h3></a></div>'],
+            'mobile' => [true, '<div class="xpd"><a href="/url?q=https://piedweb.com/&amp;sa=U">'
+                .'<div role="heading">Pied &amp; Web</div></a></div>'],
+        ];
     }
 }
